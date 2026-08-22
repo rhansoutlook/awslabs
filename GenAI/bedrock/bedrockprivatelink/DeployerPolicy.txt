@@ -1,56 +1,123 @@
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "VpcNetworking",
-      "Effect": "Allow",
-      "Action": [
-        "ec2:CreateVpc", "ec2:DeleteVpc", "ec2:DescribeVpcs", "ec2:ModifyVpcAttribute",
-        "ec2:CreateSubnet", "ec2:DeleteSubnet", "ec2:DescribeSubnets", "ec2:ModifySubnetAttribute",
-        "ec2:CreateInternetGateway", "ec2:DeleteInternetGateway", "ec2:AttachInternetGateway",
-        "ec2:DetachInternetGateway", "ec2:DescribeInternetGateways",
-        "ec2:CreateRouteTable", "ec2:DeleteRouteTable", "ec2:CreateRoute", "ec2:DeleteRoute",
-        "ec2:ReplaceRoute", "ec2:AssociateRouteTable", "ec2:DisassociateRouteTable",
-        "ec2:DescribeRouteTables",
-        "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup",
-        "ec2:AuthorizeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupEgress",
-        "ec2:RevokeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress",
-        "ec2:DescribeSecurityGroups",
-        "ec2:DescribeAvailabilityZones", "ec2:DescribeNetworkInterfaces"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "Ec2InstanceAndEndpoint",
-      "Effect": "Allow",
-      "Action": [
-        "ec2:RunInstances", "ec2:TerminateInstances",
-        "ec2:DescribeInstances", "ec2:DescribeInstanceStatus", "ec2:ModifyInstanceAttribute",
-        "ec2:DescribeImages", "ec2:CreateTags", "ec2:DescribeTags",
-        "ec2:CreateVpcEndpoint", "ec2:DeleteVpcEndpoints", "ec2:ModifyVpcEndpoint",
-        "ec2:DescribeVpcEndpoints", "ec2:DescribeVpcEndpointServices"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "IamForInstanceRole",
-      "Effect": "Allow",
-      "Action": [
-        "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole",
-        "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:GetRolePolicy",
-        "iam:AttachRolePolicy", "iam:DetachRolePolicy",
-        "iam:CreateInstanceProfile", "iam:DeleteInstanceProfile",
-        "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile",
-        "iam:GetInstanceProfile", "iam:ListInstanceProfilesForRole"
-      ],
-      "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/bedrock-privatelink-poc-ec2-role"
-    },
-    {
-      "Sid": "PassRoleToEc2",
-      "Effect": "Allow",
-      "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/bedrock-privatelink-poc-ec2-role",
-      "Condition": { "StringEquals": { "iam:PassedToService": "ec2.amazonaws.com" } }
-    }
-  ]
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VpcNetworking",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateVpc",
+                "ec2:DeleteVpc",
+                "ec2:DescribeVpcs",
+                "ec2:ModifyVpcAttribute",
+                "ec2:DescribeInstanceCreditSpecifications",
+                "ec2:CreateSubnet",
+                "ec2:DeleteSubnet",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeSubnets",
+                "ec2:ModifySubnetAttribute",
+                "ec2:CreateInternetGateway",
+                "ec2:DeleteInternetGateway",
+                "ec2:AttachInternetGateway",
+                "ec2:DetachInternetGateway",
+                "ec2:DescribeInternetGateways",
+                "ec2:CreateRouteTable",
+                "ec2:DeleteRouteTable",
+                "ec2:CreateRoute",
+                "ec2:DeleteRoute",
+                "ec2:ReplaceRoute",
+                "ec2:AssociateRouteTable",
+                "ec2:DisassociateRouteTable",
+                "ec2:DescribeRouteTables",
+                "ec2:CreateSecurityGroup",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DescribeVpcAttribute",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeNetworkInterfaces"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "SsmSessionAccess",
+            "Effect": "Allow",
+            "Action": [
+                "ssm:StartSession",
+                "ssm:TerminateSession",
+                "ssm:ResumeSession",
+                "ssm:DescribeSessions",
+                "ssm:GetConnectionStatus"
+            ],
+            "Resource": [
+                "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:instance/*",
+                "arn:aws:ssm:us-east-1:<ACCOUNT_ID>:document/SSM-SessionManagerRunShell",
+                "arn:aws:ssm:us-east-1:<ACCOUNT_ID>:session/bedrock-privatelink-poc-deployer-roleSession-*"
+            ]
+        },
+        {
+            "Sid": "Ec2InstanceAndEndpoint",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:RunInstances",
+                "ec2:TerminateInstances",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:DescribeImages",
+                "ec2:CreateTags",
+                "ec2:DescribeTags",
+                "ec2:CreateVpcEndpoint",
+                "ec2:DeleteVpcEndpoints",
+                "ec2:ModifyVpcEndpoint",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcEndpointServices"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "IamForInstanceRole",
+            "Effect": "Allow",
+            "Action": [
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:GetRole",
+                "iam:TagRole",
+                "iam:PutRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:GetRolePolicy",
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy",
+                "iam:ListAttachedRolePolicies",
+                "iam:CreateInstanceProfile",
+                "iam:ListRolePolicies",
+                "iam:TagInstanceProfile",
+                "iam:DeleteInstanceProfile",
+                "iam:AddRoleToInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile",
+                "iam:GetInstanceProfile",
+                "iam:ListInstanceProfilesForRole"
+            ],
+            "Resource": [
+                "arn:aws:iam::<ACCOUNT_ID>:role/bedrock-privatelink-poc-ec2-role",
+                "arn:aws:iam::<ACCOUNT_ID>:instance-profile/bedrock-privatelink-poc-ec2-profile"
+            ]
+        },
+        {
+            "Sid": "PassRoleToEc2",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/bedrock-privatelink-poc-ec2-role",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "ec2.amazonaws.com"
+                }
+            }
+        }
+    ]
 }
