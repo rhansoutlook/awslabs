@@ -49,8 +49,8 @@ Then, every time:
 dig +short bedrock-runtime.us-east-1.amazonaws.com
 ```
 
-- **Before** (`enable_privatelink = false`): returns multiple public AWS IPs
-- **After** (`enable_privatelink = true`): returns a single private IP in `10.42.x.x` (your VPC CIDR)
+- **Before** (`enable_privatelink = false`): returns multiple public AWS IPs (typically ~8) — AWS's public front-end nodes for the service, spread out for redundancy
+- **After** (`enable_privatelink = true`): returns exactly one private IP in `10.42.x.x` (your VPC CIDR) — the endpoint's single ENI in the one subnet it's deployed into
 
 ## 5. Exit the session
 
