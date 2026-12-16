@@ -1,0 +1,10 @@
+{
+  "TktCustomer": [
+    {"PutRequest": {"Item": {"customerId": {"S": "C-100"}, "customerName": {"S": "AnyCompany Bank"},      "slaTier": {"S": "ENTERPRISE"}}}},
+    {"PutRequest": {"Item": {"customerId": {"S": "C-101"}, "customerName": {"S": "Example Logistics"},    "slaTier": {"S": "ENTERPRISE"}}}},
+    {"PutRequest": {"Item": {"customerId": {"S": "C-200"}, "customerName": {"S": "Sample Health Clinic"}, "slaTier": {"S": "BUSINESS"}}}},
+    {"PutRequest": {"Item": {"customerId": {"S": "C-201"}, "customerName": {"S": "Demo Software Ltd"},    "slaTier": {"S": "BUSINESS"}}}},
+    {"PutRequest": {"Item": {"customerId": {"S": "C-300"}, "customerName": {"S": "Corner Bakery"},        "slaTier": {"S": "STANDARD"}}}},
+    {"PutRequest": {"Item": {"customerId": {"S": "C-301"}, "customerName": {"S": "Solo Consultant"},      "slaTier": {"S": "STANDARD"}}}}
+  ]
+}

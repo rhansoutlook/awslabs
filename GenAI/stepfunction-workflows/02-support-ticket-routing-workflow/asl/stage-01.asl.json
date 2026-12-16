@@ -1,0 +1,18 @@
+{
+  "Comment": "Stage 01 - skeleton: proves role, logging and the console paste path",
+  "QueryLanguage": "JSONata",
+  "StartAt": "ProcessBatch",
+  "States": {
+    "ProcessBatch": {
+      "Type": "Pass",
+      "Output": {
+        "batchId": "{% $states.input.batchId %}",
+        "ticketCount": "{% $count($states.input.tickets) %}"
+      },
+      "Next": "BatchReceived"
+    },
+    "BatchReceived": {
+      "Type": "Succeed"
+    }
+  }
+}

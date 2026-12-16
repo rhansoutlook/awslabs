@@ -1,0 +1,35 @@
+{
+  "Comment": "Stage 02 - ValidateBatch Lambda; a MalformedBatch error is caught and routed to BatchRejected",
+  "QueryLanguage": "JSONata",
+  "StartAt": "ValidateBatch",
+  "States": {
+    "ValidateBatch": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${validate_batch_arn}",
+        "Payload": "{% $states.input %}"
+      },
+      "Output": "{% $states.result.Payload %}",
+      "Catch": [
+        {
+          "ErrorEquals": ["MalformedBatch"],
+          "Output": "{% {'request': $states.input, 'error': $states.errorOutput} %}",
+          "Next": "RecordBatchRejected"
+        }
+      ],
+      "Next": "BatchReceived"
+    },
+    "RecordBatchRejected": {
+      "Type": "Pass",
+      "Output": "{% ( $reason := $parse($parse($states.input.error.Cause).errorMessage); {'batchId': $states.input.request.batchId, 'status': 'BATCH_REJECTED', 'reasonCode': $reason.reasonCode, 'genericCode': $reason.genericCode, 'detail': $reason.detail} ) %}",
+      "Next": "BatchRejected"
+    },
+    "BatchRejected": {
+      "Type": "Succeed"
+    },
+    "BatchReceived": {
+      "Type": "Succeed"
+    }
+  }
+}

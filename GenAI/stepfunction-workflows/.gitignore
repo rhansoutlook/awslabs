@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Not tracked
+*/archives/
+*.zip
+build/
+
+# Env files (account ID, ARNs)
+*.env
+
+# Terraform (phase 2)
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# AWS Skill Builder lab material (HITL) - kept locally, not published
+01-hitl-accounts-payable-workflow/README.md
+01-hitl-accounts-payable-workflow/functions/
+01-hitl-accounts-payable-workflow/reference/
+01-hitl-accounts-payable-workflow/solutions/
+01-hitl-accounts-payable-workflow/tools/
+01-hitl-accounts-payable-workflow/workflow/
+01-hitl-accounts-payable-workflow/worksheet/

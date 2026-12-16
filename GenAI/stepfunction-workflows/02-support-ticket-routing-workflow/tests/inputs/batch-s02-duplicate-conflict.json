@@ -1,0 +1,6 @@
+{ "batchId": "B-s02-dup",
+  "tickets": [
+    { "ticketId": "T-1", "customerId": "C-300", "channel": "email", "subject": "Refund", "body": "Version A" },
+    { "ticketId": "T-2", "customerId": "C-200", "channel": "chat",  "subject": "Crash",  "body": "App crashes" },
+    { "ticketId": "T-1", "customerId": "C-300", "channel": "email", "subject": "Refund", "body": "Version B" }
+  ] }

@@ -1,0 +1,2 @@
+{ "batchId": "B-s02-empty", "status": "BATCH_REJECTED",
+  "reasonCode": "TICKETS_EMPTY", "genericCode": "MALFORMED_INPUT", "detail": {} }

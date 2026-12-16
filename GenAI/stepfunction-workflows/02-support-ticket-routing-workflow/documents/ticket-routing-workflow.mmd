@@ -1,0 +1,41 @@
+flowchart TD
+    IN([Batch input<br/>batchId + tickets array]) --> VB[ValidateBatch<br/>Lambda<br/>Task 2 · stage-02]
+    VB -- "MalformedBatch<br/>exact code + MALFORMED_INPUT" --> RBR[RecordBatchRejected<br/>Task 2 · stage-02]
+    RBR --> E_BR([BatchRejected])
+    VB -- "batch OK" --> MAP
+
+    subgraph MAP["ProcessTickets — Map: one iteration per ticket · Task 2 · stage-03"]
+        VT[ValidateTicket<br/>Task 2 · stage-04]
+        VT -- "invalid<br/>exact code + INVALID_TICKET" --> RIT[RecordInvalidTicket<br/>TktRouting status REJECTED<br/>Task 2 · stage-04]
+        RIT --> IE1([iteration ends])
+        VT -- "valid" --> ENR
+
+        subgraph ENR["Enrich — Parallel: both branches run at once · Task 3"]
+            direction LR
+            SLA[GetSlaTier<br/>DynamoDB GetItem TktCustomers<br/>stage-05]
+            CLS[ClassifyTicket<br/>Bedrock Nova Micro<br/>stage-06]
+        end
+
+        ENR --> PC[ParseAndCheck<br/>parse model JSON, check fields<br/>Task 3 · stage-07]
+        PC --> RD{RouteDecision<br/>Choice<br/>Task 4 · stage-08}
+        RD -- "confident and not high-risk" --> WR[WriteRouting<br/>DynamoDB PutItem TktRouting<br/>queue from category<br/>Task 4 · stage-08]
+        RD -- "low confidence, ENTERPRISE + HIGH,<br/>or MODEL_OUTPUT_INVALID" --> HR[HumanReview<br/>waitForTaskToken, case in TktReviews<br/>Task 4 · stage-09]
+        HR -- "approved: reviewer picks queue" --> WR
+        HR -- "rejected" --> RRR[RecordReviewRejected<br/>Task 4 · stage-09]
+        HR -. "no response: timeout<br/>→ general-triage (Task 5)" .-> WR
+        CLS -. "throttled: Retry;<br/>still failing: MODEL_UNAVAILABLE (Task 5)" .-> HR
+        WR --> IE2([iteration ends])
+        RRR --> IE3([iteration ends])
+    end
+
+    MAP --> SUM[Summarize<br/>counts per queue, rejected list<br/>Task 4 · stage-10]
+    SUM --> E_OK([BatchProcessed])
+
+    classDef t2 fill:#dbeafe,stroke:#1d4ed8,color:#111
+    classDef t3 fill:#dcfce7,stroke:#15803d,color:#111
+    classDef t4 fill:#ffedd5,stroke:#c2410c,color:#111
+    classDef endS fill:#f3f4f6,stroke:#6b7280,color:#111
+    class VB,RBR,VT,RIT t2
+    class SLA,CLS,PC t3
+    class RD,WR,HR,RRR,SUM t4
+    class IN,E_BR,E_OK,IE1,IE2,IE3 endS
