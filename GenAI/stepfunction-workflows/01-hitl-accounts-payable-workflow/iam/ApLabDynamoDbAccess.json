@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ApLabTables",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/AnyCompanyErp",
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/ApCases",
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/ApEvidence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StateMachine",
+      "Effect": "Allow",
+      "Action": ["states:StartExecution", "states:UpdateStateMachine", "states:DescribeStateMachine", "states:ListExecutions"],
+      "Resource": "arn:aws:states:us-east-1:${account_id}:stateMachine:AnyCompany-ApExceptionWorkflow"
+    },
+    {
+      "Sid": "Executions",
+      "Effect": "Allow",
+      "Action": ["states:DescribeExecution", "states:GetExecutionHistory"],
+      "Resource": "arn:aws:states:us-east-1:${account_id}:execution:AnyCompany-ApExceptionWorkflow:*"
+    },
+    {
+      "Sid": "NoResourceScopeActions",
+      "Effect": "Allow",
+      "Action": ["states:ValidateStateMachineDefinition", "states:SendTaskSuccess", "states:SendTaskFailure", "states:SendTaskHeartbeat"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DeployValidateFunction",
+      "Effect": "Allow",
+      "Action": ["lambda:UpdateFunctionCode", "lambda:GetFunction"],
+      "Resource": "arn:aws:lambda:us-east-1:${account_id}:function:ApValidateInvoice"
+    },
+    {
+      "Sid": "ReadLabTables",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:Scan"],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/AnyCompanyErp",
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/ApCases",
+        "arn:aws:dynamodb:us-east-1:${account_id}:table/ApEvidence"
+      ]
+    }
+  ]
+}
