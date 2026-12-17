@@ -1,0 +1,73 @@
+{
+  "batchId": "B-s04-1",
+  "ticketCount": 8,
+  "duplicatesRemoved": [],
+  "results": [
+    {
+      "ticketId": "T-1",
+      "index": 0,
+      "status": "VALID"
+    },
+    {
+      "ticketId": "T-2",
+      "index": 1,
+      "status": "VALID"
+    },
+    {
+      "ticketId": "T-3",
+      "index": 2,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "INVALID_CHANNEL",
+        "INVALID_TICKET"
+      ]
+    },
+    {
+      "ticketId": "T-4",
+      "index": 3,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "MISSING_FIELD:customerId",
+        "INVALID_TICKET"
+      ]
+    },
+    {
+      "ticketId": "#4",
+      "index": 4,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "MISSING_FIELD:ticketId",
+        "INVALID_TICKET"
+      ]
+    },
+    {
+      "ticketId": "#5",
+      "index": 5,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "INVALID_FIELD_TYPE:ticketId",
+        "INVALID_TICKET"
+      ]
+    },
+    {
+      "ticketId": "#6",
+      "index": 6,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "TICKET_NOT_OBJECT",
+        "INVALID_TICKET"
+      ]
+    },
+    {
+      "ticketId": "T-8",
+      "index": 7,
+      "status": "REJECTED",
+      "reasonCodes": [
+        "MISSING_FIELD:subject",
+        "INVALID_CHANNEL",
+        "INVALID_SEVERITY",
+        "INVALID_TICKET"
+      ]
+    }
+  ]
+}

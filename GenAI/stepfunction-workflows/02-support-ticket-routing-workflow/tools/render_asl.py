@@ -31,6 +31,7 @@ def build_values(env):
         "account_id": account,
         "region": region,
         "validate_batch_arn": f"{fn}:TktValidateBatch",
+        "validate_ticket_arn": f"{fn}:TktValidateTicket",
     }
 
 

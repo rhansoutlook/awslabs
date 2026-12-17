@@ -1,0 +1,13 @@
+{
+  "batchId": "B-s04-1",
+  "tickets": [
+    { "ticketId": "T-1", "customerId": "C-300", "channel": "email", "subject": "Charged twice", "body": "Please refund the duplicate charge." },
+    { "ticketId": "T-2", "customerId": "C-200", "channel": "chat", "reportedSeverity": "MEDIUM", "subject": "App crash", "body": "Crashes on upload." },
+    { "ticketId": "T-3", "customerId": "C-201", "channel": "fax", "subject": "Invoice copy", "body": "Send me last month's invoice." },
+    { "ticketId": "T-4", "channel": "email", "subject": "Login", "body": "Cannot log in." },
+    { "customerId": "C-100", "channel": "phone", "subject": "No ID", "body": "This ticket has no ticketId." },
+    { "ticketId": 42, "customerId": "C-101", "channel": "web", "subject": "Numeric ID", "body": "ticketId is a number." },
+    "just a string, not a ticket",
+    { "ticketId": "T-8", "customerId": "C-301", "channel": "fax", "reportedSeverity": "URGENT", "body": "Several problems at once." }
+  ]
+}

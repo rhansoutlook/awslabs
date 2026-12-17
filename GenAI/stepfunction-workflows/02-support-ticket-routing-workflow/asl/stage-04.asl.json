@@ -1,0 +1,103 @@
+{
+  "Comment": "Stage 04 - ValidateTicket per ticket; invalid tickets recorded in TktRouting, valid ones marked VALID",
+  "QueryLanguage": "JSONata",
+  "StartAt": "ValidateBatch",
+  "States": {
+    "ValidateBatch": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${validate_batch_arn}",
+        "Payload": "{% $states.input %}"
+      },
+      "Output": "{% $states.result.Payload %}",
+      "Catch": [
+        {
+          "ErrorEquals": ["MalformedBatch"],
+          "Output": "{% {'request': $states.input, 'error': $states.errorOutput} %}",
+          "Next": "RecordBatchRejected"
+        }
+      ],
+      "Next": "ProcessTickets"
+    },
+    "ProcessTickets": {
+      "Type": "Map",
+      "Items": "{% $states.input.tickets %}",
+      "ItemSelector": {
+        "batchId": "{% $states.input.batchId %}",
+        "index": "{% $states.context.Map.Item.Index %}",
+        "ticket": "{% $states.context.Map.Item.Value %}"
+      },
+      "MaxConcurrency": 5,
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "ValidateTicket",
+        "States": {
+          "ValidateTicket": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${validate_ticket_arn}",
+              "Payload": "{% $states.input %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Next": "TicketValid"
+          },
+          "TicketValid": {
+            "Type": "Choice",
+            "Choices": [
+              { "Condition": "{% $states.input.valid %}", "Next": "MarkValid" }
+            ],
+            "Default": "RecordInvalidTicket"
+          },
+          "RecordInvalidTicket": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::dynamodb:putItem",
+            "Arguments": {
+              "TableName": "TktRouting",
+              "Item": {
+                "batchId":     { "S": "{% $states.input.batchId %}" },
+                "ticketId":    { "S": "{% $states.input.sortKey %}" },
+                "status":      { "S": "REJECTED" },
+                "ticketIndex": { "N": "{% $string($states.input.index) %}" },
+                "reasonCodes": { "L": "{% [$map($states.input.reasonCodes, function($c) { {'S': $c} })] %}" },
+                "details":     { "S": "{% $string($states.input.details) %}" },
+                "routedAt":    { "S": "{% $now() %}" }
+              }
+            },
+            "Output": {
+              "ticketId": "{% $states.input.sortKey %}",
+              "index": "{% $states.input.index %}",
+              "status": "REJECTED",
+              "reasonCodes": "{% $states.input.reasonCodes %}"
+            },
+            "End": true
+          },
+          "MarkValid": {
+            "Type": "Pass",
+            "Output": {
+              "ticketId": "{% $states.input.ticketId %}",
+              "index": "{% $states.input.index %}",
+              "status": "VALID"
+            },
+            "End": true
+          }
+        }
+      },
+      "Output": {
+        "batchId": "{% $states.input.batchId %}",
+        "ticketCount": "{% $states.input.ticketCount %}",
+        "duplicatesRemoved": "{% $states.input.duplicatesRemoved %}",
+        "results": "{% $states.result %}"
+      },
+      "Next": "BatchProcessed"
+    },
+    "RecordBatchRejected": {
+      "Type": "Pass",
+      "Output": "{% ( $reason := $parse($parse($states.input.error.Cause).errorMessage); {'batchId': $states.input.request.batchId, 'status': 'BATCH_REJECTED', 'reasonCode': $reason.reasonCode, 'genericCode': $reason.genericCode, 'detail': $reason.detail} ) %}",
+      "Next": "BatchRejected"
+    },
+    "BatchRejected": { "Type": "Succeed" },
+    "BatchProcessed": { "Type": "Succeed" }
+  }
+}
