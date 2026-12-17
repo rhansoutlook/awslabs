@@ -1,0 +1,63 @@
+{
+  "Comment": "Stage 03 - Map over the validated tickets; each iteration marks its ticket RECEIVED",
+  "QueryLanguage": "JSONata",
+  "StartAt": "ValidateBatch",
+  "States": {
+    "ValidateBatch": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${validate_batch_arn}",
+        "Payload": "{% $states.input %}"
+      },
+      "Output": "{% $states.result.Payload %}",
+      "Catch": [
+        {
+          "ErrorEquals": ["MalformedBatch"],
+          "Output": "{% {'request': $states.input, 'error': $states.errorOutput} %}",
+          "Next": "RecordBatchRejected"
+        }
+      ],
+      "Next": "ProcessTickets"
+    },
+    "ProcessTickets": {
+      "Type": "Map",
+      "Items": "{% $states.input.tickets %}",
+      "ItemSelector": {
+        "batchId": "{% $states.input.batchId %}",
+        "index": "{% $states.context.Map.Item.Index %}",
+        "ticket": "{% $states.context.Map.Item.Value %}"
+      },
+      "MaxConcurrency": 5,
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "MarkReceived",
+        "States": {
+          "MarkReceived": {
+            "Type": "Pass",
+            "Output": {
+              "ticketId": "{% $states.input.ticket.ticketId %}",
+              "index": "{% $states.input.index %}",
+              "status": "RECEIVED"
+            },
+            "End": true
+          }
+        }
+      },
+      "Output": {
+        "batchId": "{% $states.input.batchId %}",
+        "ticketCount": "{% $states.input.ticketCount %}",
+        "duplicatesRemoved": "{% $states.input.duplicatesRemoved %}",
+        "results": "{% $states.result %}"
+      },
+      "Next": "BatchProcessed"
+    },
+    "RecordBatchRejected": {
+      "Type": "Pass",
+      "Output": "{% ( $reason := $parse($parse($states.input.error.Cause).errorMessage); {'batchId': $states.input.request.batchId, 'status': 'BATCH_REJECTED', 'reasonCode': $reason.reasonCode, 'genericCode': $reason.genericCode, 'detail': $reason.detail} ) %}",
+      "Next": "BatchRejected"
+    },
+    "BatchRejected": { "Type": "Succeed" },
+    "BatchProcessed": { "Type": "Succeed" }
+  }
+}

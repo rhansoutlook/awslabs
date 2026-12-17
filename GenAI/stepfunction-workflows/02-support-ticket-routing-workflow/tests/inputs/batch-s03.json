@@ -1,0 +1,66 @@
+{
+  "batchId": "B-s03-1",
+  "tickets": [
+    {
+      "ticketId": "T-1",
+      "customerId": "C-300",
+      "channel": "email",
+      "subject": "Charged twice this month",
+      "body": "Hi, my card was charged twice for the December subscription. Please refund the duplicate charge."
+    },
+    {
+      "ticketId": "T-2",
+      "customerId": "C-200",
+      "channel": "chat",
+      "reportedSeverity": "MEDIUM",
+      "subject": "App crashes when uploading a file",
+      "body": "The desktop app closes every time I upload a PDF larger than 5 MB. Smaller files work."
+    },
+    {
+      "ticketId": "T-3",
+      "customerId": "C-100",
+      "channel": "phone",
+      "reportedSeverity": "CRITICAL",
+      "subject": "Whole team cannot log in, payments down",
+      "body": "Since 09:00 none of our 200 staff can log in and customer payments are failing. This is stopping our business."
+    },
+    {
+      "ticketId": "T-4",
+      "customerId": "C-201",
+      "channel": "web",
+      "reportedSeverity": "LOW",
+      "subject": "Change account owner",
+      "body": "Our account owner has left the company. Please transfer ownership to priya.n@example.com."
+    },
+    {
+      "ticketId": "T-5",
+      "customerId": "C-301",
+      "channel": "email",
+      "subject": "Help",
+      "body": "It doesn't work, please help."
+    },
+    {
+      "ticketId": "T-6",
+      "customerId": "C-999",
+      "channel": "email",
+      "subject": "Question about invoice",
+      "body": "Can you send me a copy of last month's invoice with our VAT number on it?"
+    },
+    {
+      "ticketId": "T-7",
+      "customerId": "C-201",
+      "channel": "web",
+      "reportedSeverity": "CRITICAL",
+      "subject": "Typo on invoice",
+      "body": "Our company name is spelled 'Demo Sofware' on the latest invoice. Please correct it when you get a chance."
+    },
+    {
+      "ticketId": "T-8",
+      "customerId": "C-300",
+      "channel": "chat",
+      "reportedSeverity": "LOW",
+      "subject": "Small thing",
+      "body": "Small thing, but none of our card payments have gone through since this morning. Customers are being declined at checkout."
+    }
+  ]
+}

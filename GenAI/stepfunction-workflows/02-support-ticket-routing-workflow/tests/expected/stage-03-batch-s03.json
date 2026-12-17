@@ -1,0 +1,47 @@
+{
+  "batchId": "B-s03-1",
+  "ticketCount": 8,
+  "duplicatesRemoved": [],
+  "results": [
+    {
+      "ticketId": "T-1",
+      "index": 0,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-2",
+      "index": 1,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-3",
+      "index": 2,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-4",
+      "index": 3,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-5",
+      "index": 4,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-6",
+      "index": 5,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-7",
+      "index": 6,
+      "status": "RECEIVED"
+    },
+    {
+      "ticketId": "T-8",
+      "index": 7,
+      "status": "RECEIVED"
+    }
+  ]
+}
